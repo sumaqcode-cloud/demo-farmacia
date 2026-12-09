@@ -1,0 +1,260 @@
+/*
+   Responsive - 09 Farmacia Template
+   Punto de quiebre principal para el menú: 940px
+*/
+
+/* =========================================================
+   Escritorio pequeño / tablet horizontal
+   ========================================================= */
+@media (max-width: 1080px) {
+    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.2rem); }
+
+    .footer-grid {
+        grid-template-columns: 1.6fr 1fr 1.2fr;
+        gap: 36px;
+    }
+
+    .footer-schedule { grid-column: 2 / -1; }
+}
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+@media (max-width: 992px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 46px;
+    }
+
+    .hero-content { max-width: 640px; }
+
+    .hero-visual {
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    .hero-badge-top { right: 8px; }
+    .hero-badge-bottom { left: 8px; }
+
+    .quick-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 28px; }
+
+    .categories-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-image { order: -1; }
+    .about-image img { aspect-ratio: 16 / 10; }
+
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-info { max-width: 640px; }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+
+    .footer-schedule { grid-column: auto; }
+}
+
+/* =========================================================
+   Menú móvil
+   ========================================================= */
+@media (max-width: 940px) {
+    .menu-toggle { display: flex; }
+
+    .main-nav {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        height: calc(100dvh - var(--header-height));
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 4px;
+        padding: 26px 24px 40px;
+        background: #fff;
+        border-top: 1px solid var(--border-color);
+        box-shadow: 0 24px 40px rgba(2, 62, 138, 0.16);
+        overflow-y: auto;
+        transform: translateX(-105%);
+        transition: transform 0.3s ease;
+        z-index: 999;
+    }
+
+    .main-nav.is-open { transform: translateX(0); }
+
+    .main-nav a:not(.nav-cta) {
+        font-size: 1.05rem;
+        padding: 14px 12px;
+        border-radius: var(--radius-sm);
+    }
+
+    .main-nav a:not(.nav-cta)::after { display: none; }
+
+    .main-nav a:not(.nav-cta):hover,
+    .main-nav a:not(.nav-cta).is-active {
+        background: var(--primary-soft);
+    }
+
+    .nav-cta {
+        justify-content: center;
+        margin-top: 14px;
+        padding: 15px 24px;
+        font-size: 1rem;
+    }
+
+    body.nav-open { overflow: hidden; }
+
+    /* Ajustes de secciones */
+    .section { padding: 64px 0; }
+    .section-heading { margin-bottom: 32px; }
+
+    .section-heading.split {
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .product-body { padding: 18px; }
+    .product-card h3 { font-size: 1.02rem; }
+
+    .promo-card { min-height: 250px; }
+
+    .site-footer { padding-top: 56px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; padding-bottom: 40px; }
+    .footer-brand { grid-column: 1 / -1; }
+
+    .legal-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 40px;
+        padding-bottom: 60px;
+    }
+
+    .legal-nav { position: static; }
+    .legal-nav a { display: inline-block; }
+
+    .page-hero { padding: 42px 0 40px; }
+}
+
+/* =========================================================
+   Móvil grande
+   ========================================================= */
+@media (max-width: 768px) {
+    :root { --header-height: 68px; }
+
+    .container { padding: 0 18px; }
+
+    .brand-logo { width: 40px; height: 40px; }
+    .business-name { font-size: 0.92rem; }
+    .tagline { font-size: 0.66rem; }
+
+    .hero { padding: 44px 0 56px; }
+    .hero-content { max-width: none; }
+    .hero h1 { font-size: clamp(2.15rem, 7vw, 2.7rem); }
+    .hero-copy { font-size: 1rem; }
+    .hero-actions .button { flex: 1 1 auto; }
+    .hero-points { gap: 10px 18px; }
+    .hero-points li { font-size: 0.82rem; }
+
+    .hero-badge { max-width: 235px; padding: 10px 13px; }
+    .hero-badge strong { font-size: 0.84rem; }
+    .hero-badge-icon { width: 34px; height: 34px; }
+
+    .quick-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+    .info-icon { width: 44px; height: 44px; }
+    .info-item strong { font-size: 0.85rem; }
+
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .category-img { width: 88px; height: 88px; }
+
+    .products-grid { grid-template-columns: 1fr; gap: 20px; }
+
+    .promos-section { padding-top: 0; }
+    .promos-grid { grid-template-columns: 1fr; }
+
+    .trust-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .trust-card { padding: 20px 18px; }
+
+    .pharmacist-note { align-items: flex-start; padding: 16px 18px; }
+
+    .faq-item summary { padding: 16px 18px; font-size: 0.92rem; }
+    .faq-item p { padding: 0 18px 18px; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-brand { grid-column: auto; }
+    .footer-bottom .container { flex-direction: column; text-align: center; }
+    .footer-legal { justify-content: center; }
+
+    .whatsapp-float { width: 54px; height: 54px; right: 16px; bottom: 16px; }
+    .whatsapp-float .icon { width: 1.7rem; height: 1.7rem; }
+}
+
+/* =========================================================
+   Móvil
+   ========================================================= */
+@media (max-width: 560px) {
+    .container { padding: 0 16px; }
+
+    .brand-text { max-width: 185px; }
+    .business-name { font-size: 0.84rem; letter-spacing: 0; }
+    .tagline { display: none; }
+
+    .hero-actions { flex-direction: column; }
+    .hero-actions .button { width: 100%; }
+
+    .hero-badge-top { top: 10px; right: 4px; }
+    .hero-badge-bottom { bottom: 12px; left: 4px; }
+    .hero-badge { font-size: 0.72rem; }
+
+    .quick-grid { grid-template-columns: 1fr; gap: 16px; }
+
+    .categories-grid { gap: 12px; }
+    .category-card { padding: 18px 12px; }
+    .category-img { width: 76px; height: 76px; }
+    .category-name { font-size: 0.88rem; }
+
+    .filter-controls {
+        margin-left: -16px;
+        margin-right: -16px;
+        padding: 4px 16px 8px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+    }
+
+    .filter-controls::-webkit-scrollbar { display: none; }
+    .filter-btn { flex: none; }
+
+    .product-footer { gap: 10px; }
+    .product-price { font-size: 1.1rem; }
+
+    .promo-card { padding: 26px 22px; }
+    .promo-card h3 { font-size: 1.5rem; }
+
+    .trust-grid { grid-template-columns: 1fr; }
+
+    .about-stats { gap: 20px; }
+
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+
+    .contact-form { padding: 22px 18px; }
+
+    .section-heading.split { flex-direction: column; align-items: stretch; }
+
+    /* En móvil el botón del header es redundante: la página ya ofrece "Ir al inicio". */
+    .page-404 .header-back { display: none; }
+
+    .heading-content { max-width: 100%; min-width: 0; }
+
+    .filter-controls {
+        width: calc(100% + 32px);
+        max-width: calc(100% + 32px);
+        min-width: 0;
+    }
+
+    .footer-legal { gap: 12px; }
+}
