@@ -1,0 +1,49 @@
+/* Portada: el mostrador de la farmacia y un buscador que pregunta si hay */
+:root { --far-verde: #0e7c5a; --far-verde-2: #0a5f45; --far-tinta: #10231c; }
+h1, h2, h3 { font-family: 'Figtree', 'Inter', sans-serif; }
+h1 em, h2 em { font-style: normal; color: inherit; }
+
+.hero { padding: 0 0 56px; background: #f2f6f4; }
+.hero::before, .hero::after { content: none; display: none; }
+.hero-foto { display: block; height: min(62svh, 600px); min-height: 340px; overflow: hidden; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+
+.buscador {
+    position: relative;
+    margin: -120px auto 0;
+    max-width: 880px;
+    padding: 30px 32px 24px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 30px 60px -30px rgba(16, 35, 28, .45);
+}
+.buscador h1 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 800; letter-spacing: -.02em; color: var(--far-tinta); margin: 0 0 18px; line-height: 1.05; }
+.buscador-fila { display: flex; gap: 10px; }
+.buscador-fila input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 18px;
+    font: inherit;
+    font-size: 1.05rem;
+    border: 2px solid #cfdcd6;
+    border-radius: 10px;
+    color: var(--far-tinta);
+}
+.buscador-fila input:focus { outline: none; border-color: var(--far-verde); box-shadow: 0 0 0 4px rgba(14, 124, 90, .15); }
+.buscador-fila .button { background: var(--far-verde); border-radius: 10px; white-space: nowrap; }
+.buscador-fila .button:hover { background: var(--far-verde-2); }
+.buscador-pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { border: 1px solid #cfdcd6; background: #f2f6f4; color: var(--far-tinta); padding: 7px 14px; border-radius: 999px; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.chips button:hover { border-color: var(--far-verde); color: var(--far-verde); }
+.receta-link { font-weight: 700; color: var(--far-verde); text-decoration: underline; text-underline-offset: 4px; font-size: .95rem; }
+.buscador-nota { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid #e3ebe7; color: #4b5d56; font-size: .9rem; }
+.buscador-nota .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+
+@media (max-width: 680px) {
+    .hero { padding-bottom: 36px; }
+    .hero-foto { height: 44svh; min-height: 260px; }
+    .buscador { margin-top: -60px; padding: 22px 18px 18px; }
+    .buscador-fila { flex-direction: column; }
+    .buscador-fila .button { justify-content: center; }
+}

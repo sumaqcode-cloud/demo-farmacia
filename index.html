@@ -22,12 +22,13 @@
     <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="preload" as="image" href="assets/images/hero/hero.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/images/hero/mostrador.webp" media="(min-width: 761px)">
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/portada.css">
 
     <script type="application/ld+json">
     {
@@ -36,7 +37,7 @@
         "name": "Farmacia Salud Total",
         "description": "Farmacia con medicamentos originales, cuidado personal, vitaminas y delivery en Arequipa.",
         "url": "https://farmaciasaludtotal.pe/",
-        "image": "https://farmaciasaludtotal.pe/assets/images/hero/hero.jpg",
+        "image": "https://farmaciasaludtotal.pe/assets/images/hero/mostrador.webp",
         "logo": "https://farmaciasaludtotal.pe/assets/logo/favicon.svg",
         "telephone": "+51945625991",
         "email": "contacto@saludtotal.pe",
@@ -159,38 +160,29 @@
 
     <main id="contenido">
         <section class="hero" aria-labelledby="hero-title">
-            <div class="container hero-grid">
-                <div class="hero-content">
-                    <p class="eyebrow">Atención farmacéutica de confianza</p>
-                    <h1 id="hero-title">Tu salud en buenas <em>manos.</em></h1>
-                    <p class="hero-copy">Medicamentos originales, cuidado personal y nutrición, con orientación farmacéutica y delivery rápido y seguro en Arequipa.</p>
-                    <div class="hero-actions">
-                        <a href="#productos" class="button button-primary">
-                            Ver catálogo
-                            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-                        </a>
-                        <a href="https://wa.me/51945625991" class="button button-outline" data-whatsapp="order" target="_blank" rel="noopener">
-                            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-                            Enviar receta médica
-                        </a>
+            <picture class="hero-foto">
+                <source media="(max-width: 760px)" srcset="assets/images/hero/mostrador-900.webp">
+                <img src="assets/images/hero/mostrador.webp" alt="Farmacéutico orientando a una clienta en el mostrador" width="2000" height="1125" fetchpriority="high">
+            </picture>
+            <div class="container">
+                <form class="buscador" id="buscador">
+                    <h1 id="hero-title">¿Qué medicamento necesitas?</h1>
+                    <div class="buscador-fila">
+                        <label class="sr-only" for="buscar">Nombre del medicamento o producto</label>
+                        <input id="buscar" name="q" type="text" placeholder="Ej.: amoxicilina 500 mg" autocomplete="off">
+                        <button type="submit" class="button button-primary">Preguntar si hay</button>
                     </div>
-                    <ul class="hero-points">
-                        <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Medicamentos originales</li>
-                        <li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Delivery 30-60 min</li>
-                    </ul>
-                </div>
-
-                <div class="hero-visual">
-                    <img class="hero-image" src="assets/images/hero/hero.jpg" alt="Farmacéutica revisando medicamentos en las estanterías de Farmacia Salud Total" width="900" height="760" fetchpriority="high">
-                    <div class="hero-badge hero-badge-top">
-                        <span class="hero-badge-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
-                        <div><strong><span class="status-dot" aria-hidden="true"></span>Abierto ahora</strong><span data-config="scheduleSummary">Lun - Dom: 7:00 a.m. - 11:00 p.m.</span></div>
+                    <div class="buscador-pie">
+                        <div class="chips" aria-label="Búsquedas frecuentes">
+                            <button type="button" data-chip>Paracetamol</button>
+                            <button type="button" data-chip>Vitaminas</button>
+                            <button type="button" data-chip>Pañales</button>
+                            <button type="button" data-chip>Protector solar</button>
+                        </div>
+                        <a href="https://wa.me/51945625991" data-whatsapp="order" target="_blank" rel="noopener" class="receta-link">¿Tienes receta? Mándanos la foto</a>
                     </div>
-                    <div class="hero-badge hero-badge-bottom">
-                        <span class="hero-badge-icon"><svg class="icon" aria-hidden="true"><use href="#i-user-check"/></svg></span>
-                        <div><strong data-config="pharmacistName">Q.F. Ana Torres</strong>Dirección técnica<br><span data-config="pharmacistLicense">CQFP 12345</span></div>
-                    </div>
-                </div>
+                    <p class="buscador-nota"><span class="dot" aria-hidden="true"></span>Te responde un químico farmacéutico. Delivery en Arequipa en 30 a 60 min.</p>
+                </form>
             </div>
         </section>
 
@@ -454,7 +446,7 @@
         <div class="footer-bottom">
             <div class="container">
                 <p>&copy; <span id="current-year"></span> <span data-config="businessName">FARMACIA SALUD TOTAL</span>. Negocio ficticio de demostración.</p>
-                <p class="demo-credit">Demo creada por <a href="https://sumaqcodestudio.com/" target="_blank" rel="noopener">SumaqCodeStudio</a> · ¿Quieres una así? <a href="https://wa.me/51945625991?text=Hola%2C%20vi%20la%20demo%20de%20farmacia%20y%20quiero%20una%20web%20as%C3%AD" target="_blank" rel="noopener">Escríbenos</a></p>
+                <p class="demo-credit">Demo creada por <a href="https://sumaqcodestudio.com/" target="_blank" rel="noopener">SumaqCodeStudio</a> · ¿Quieres una así? <a href="https://wa.me/51945625991?text=Hola%2C%20vi%20la%20demo%20de%20farmacia%20y%20quiero%20una%20web%20as%C3%AD" target="_blank" rel="noopener">Escríbenos</a> · <a href="creditos.html">Créditos fotográficos</a></p>
                 <div class="footer-legal">
                     <a href="legal.html#privacidad">Aviso de privacidad</a>
                     <a href="legal.html#terminos">Términos de uso</a>
@@ -470,6 +462,7 @@
 
     <script src="config/site-config.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/buscador.js"></script>
     <script src="js/catalog.js"></script>
     <script src="js/contact.js"></script>
 </body>
